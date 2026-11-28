@@ -21,6 +21,11 @@ namespace Gestao_Hospitalar
         public FrmAgendamento()
         {
             InitializeComponent();
+
+            Width = 406;
+            Height = 482;
+
+
         }
         //EVENTOS DE CLICK MENU
         //EVENTO FRM AGENDAMENTO  
@@ -86,18 +91,23 @@ namespace Gestao_Hospitalar
             return true;
         }
 
-        private void PreencherParametrosAg(int codigo)
+        private void PreencherParametrosAg()
         {
             DateTime DataHora = DateAgend.Value.Date
             .AddHours(HorarioAgend.Value.Hour)
             .AddMinutes(HorarioAgend.Value.Minute);
 
             Conexao.Cmd.Parameters.Clear();
-            Conexao.Cmd.Parameters.Add("@codAgend", MySqlDbType.Int32).Value = codigo;
             Conexao.Cmd.Parameters.Add("@dataAgend", MySqlDbType.DateTime).Value = DataHora;
             Conexao.Cmd.Parameters.AddWithValue("@crmMedico", txtCRM.Text.Trim());
             Conexao.Cmd.Parameters.AddWithValue("@cpfPaciente", txtCPF.Text.Trim());
             Conexao.Cmd.Parameters.AddWithValue("@statusAgend", "Agendado");
+        }
+
+        private void PreencherParametrosIDAg(int idAgend)
+        {
+            Conexao.Cmd.Parameters.Clear();
+            Conexao.Cmd.Parameters.Add("@idAgend", MySqlDbType.Int32).Value = idAgend;
         }
 
         private void txtCRM_Leave(object sender, EventArgs e)
@@ -146,7 +156,35 @@ namespace Gestao_Hospitalar
             if (!ValidarCamposAg())
                 return;
 
-            if (!int.TryParse(txtCodAgend.Text, out int codigo))
+            try
+            {
+                CmdSql.Clear();
+                CmdSql.Append("INSERT INTO Agendamento ");
+                CmdSql.Append("(DataAgend, idMedico_Agend, idPaciente_Agend, StatusAgend) ");
+                CmdSql.Append("SELECT @dataAgend, m.idMedico, p.idPaciente, @StatusAgend ");
+                CmdSql.Append("FROM Medico AS m ");
+                CmdSql.Append("INNER JOIN Paciente AS p ON p.cpfPaciente = @cpfPaciente ");
+                CmdSql.Append("WHERE m.crmMedico = @crmMedico");
+
+                PreencherParametrosAg();
+                Conexao.StrSql = CmdSql.ToString();
+                Conexao.ExecutarCmd();
+
+                long CodigoAg = Conexao.Cmd.LastInsertedId;
+                
+
+                MessageBox.Show("Agendamento " + CodigoAg + " incluido com sucesso.");
+                LimparCamposAg();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao fazer o agendamento: " + ex.Message);
+            }
+        }
+
+        private void btnExcluir_Click(object sender, EventArgs e)
+        {
+            if(!int.TryParse(txtCodAgend.Text, out int idAgend) || idAgend <= 0)
             {
                 MessageBox.Show("Digite um código de agendamento válido.");
                 return;
@@ -155,25 +193,67 @@ namespace Gestao_Hospitalar
             try
             {
                 CmdSql.Clear();
-                CmdSql.Append("INSERT INTO Agendamento ");
-                CmdSql.Append("(codAgend, DataAgend, idMedico_Agend, idPaciente_Agend, StatusAgend) ");
-                CmdSql.Append("SELECT @codAgend, @dataAgend, m.idMedico, p.idPaciente, @StatusAgend ");
-                CmdSql.Append("FROM Medico AS m ");
-                CmdSql.Append("INNER JOIN Paciente AS p ON p.cpfPaciente = @cpfPaciente ");
-                CmdSql.Append("WHERE m.crmMedico = @crmMedico");
+                CmdSql.Append("DELETE FROM Agendamento ");
+                CmdSql.Append("WHERE idAgent = @idAgend");
 
-                PreencherParametrosAg(codigo);
+
+                PreencherParametrosIDAg(idAgend);
                 Conexao.StrSql = CmdSql.ToString();
-                Conexao.ExecutarCmd();
-                
 
-                MessageBox.Show("Agendamento " + codigo + " incluido com sucesso.");
+                MessageBox.Show("Agendamento excluído com sucesso");
                 LimparCamposAg();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Erro ao fazer o agendamento: " + ex.Message);
+                MessageBox.Show("Erro ao excluir: " + ex.Message);
             }
+        }
+
+        private void btnPesqInd_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(txtCodAgend.Text, out int idAgend) || idAgend <= 0)
+            {
+                MessageBox.Show("Digite um código de agendamento válido.");
+                return;
+            }
+            try
+            {
+                CmdSql.Clear();
+                CmdSql.Append("SELECT a.DataAgend, a.StatusAgend, p.cpfPaciente, ");
+                CmdSql.Append("m.crmMedico, m.nomeMedico, m.especialidade ");
+                CmdSql.Append("FROM Agendamento AS a ");
+                CmdSql.Append("INNER JOIN Paciente AS p ON p.idPaciente = a.idPaciente_Agend ");
+                CmdSql.Append("LEFT JOIN Medico AS m ON m.idMedico = a.idMedico_Agend ");
+                CmdSql.Append("WHERE a.idAgend = @idAgend");
+
+                PreencherParametrosIDAg(idAgend);
+                Conexao.StrSql = CmdSql.ToString();
+
+                DataSet DS = Conexao.RetornarDataSet();
+
+                if (DS.Tables.Count == 0 || DS.Tables[0].Rows.Count == 0)
+                {
+                    MessageBox.Show("Agendamento não localizado.");
+                    return;
+                }
+
+                DataRow row = DS.Tables[0].Rows[0];
+                DateTime DataHora = Convert.ToDateTime(row["DataAgend"]);
+
+                txtCRM.Text = row["crmMedico"].ToString();
+                txtCPF.Text = row["cpfPaciente"].ToString();
+                DateAgend.Value = DataHora.Date;
+                HorarioAgend.Value = DataHora;
+                txtStatus.Text = row["StatusAgend"].ToString();
+
+                lblNome.Text = row.IsNull("nomeMedico") ? "..." : row["nomeMedico"].ToString();
+                lblEspec.Text = row.IsNull("especialidade") ? "..." : row["especialidade"].ToString();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao Pesquisar o agendamento: " + ex.Message);
+            }
+
         }
     }
 }

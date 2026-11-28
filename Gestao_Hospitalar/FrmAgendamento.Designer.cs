@@ -73,7 +73,7 @@
             this.MenuTSM});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(678, 28);
+            this.menuStrip1.Size = new System.Drawing.Size(390, 28);
             this.menuStrip1.TabIndex = 20;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -248,7 +248,7 @@
             // 
             this.lblHintEspec.AutoSize = true;
             this.lblHintEspec.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHintEspec.Location = new System.Drawing.Point(227, 88);
+            this.lblHintEspec.Location = new System.Drawing.Point(226, 81);
             this.lblHintEspec.Name = "lblHintEspec";
             this.lblHintEspec.Size = new System.Drawing.Size(108, 20);
             this.lblHintEspec.TabIndex = 31;
@@ -258,7 +258,7 @@
             // 
             this.lblHintNome.AutoSize = true;
             this.lblHintNome.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHintNome.Location = new System.Drawing.Point(227, 121);
+            this.lblHintNome.Location = new System.Drawing.Point(226, 114);
             this.lblHintNome.Name = "lblHintNome";
             this.lblHintNome.Size = new System.Drawing.Size(51, 20);
             this.lblHintNome.TabIndex = 32;
@@ -268,7 +268,7 @@
             // 
             this.lblHora.AutoSize = true;
             this.lblHora.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHora.Location = new System.Drawing.Point(227, 155);
+            this.lblHora.Location = new System.Drawing.Point(226, 146);
             this.lblHora.Name = "lblHora";
             this.lblHora.Size = new System.Drawing.Size(61, 20);
             this.lblHora.TabIndex = 33;
@@ -278,7 +278,7 @@
             // 
             this.HorarioAgend.CustomFormat = "HH:mm";
             this.HorarioAgend.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.HorarioAgend.Location = new System.Drawing.Point(294, 155);
+            this.HorarioAgend.Location = new System.Drawing.Point(293, 146);
             this.HorarioAgend.Name = "HorarioAgend";
             this.HorarioAgend.ShowUpDown = true;
             this.HorarioAgend.Size = new System.Drawing.Size(76, 20);
@@ -287,7 +287,7 @@
             // lblNome
             // 
             this.lblNome.AutoSize = true;
-            this.lblNome.Location = new System.Drawing.Point(291, 126);
+            this.lblNome.Location = new System.Drawing.Point(290, 119);
             this.lblNome.Name = "lblNome";
             this.lblNome.Size = new System.Drawing.Size(16, 13);
             this.lblNome.TabIndex = 35;
@@ -296,7 +296,7 @@
             // lblEspec
             // 
             this.lblEspec.AutoSize = true;
-            this.lblEspec.Location = new System.Drawing.Point(342, 94);
+            this.lblEspec.Location = new System.Drawing.Point(341, 87);
             this.lblEspec.Name = "lblEspec";
             this.lblEspec.Size = new System.Drawing.Size(16, 13);
             this.lblEspec.TabIndex = 36;
@@ -305,16 +305,16 @@
             // DateAgend
             // 
             this.DateAgend.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.DateAgend.Location = new System.Drawing.Point(109, 151);
+            this.DateAgend.Location = new System.Drawing.Point(109, 146);
             this.DateAgend.Name = "DateAgend";
             this.DateAgend.Size = new System.Drawing.Size(100, 20);
             this.DateAgend.TabIndex = 37;
             // 
             // btnIncluir
             // 
-            this.btnIncluir.Location = new System.Drawing.Point(17, 239);
+            this.btnIncluir.Location = new System.Drawing.Point(40, 263);
             this.btnIncluir.Name = "btnIncluir";
-            this.btnIncluir.Size = new System.Drawing.Size(149, 47);
+            this.btnIncluir.Size = new System.Drawing.Size(152, 50);
             this.btnIncluir.TabIndex = 38;
             this.btnIncluir.Text = "Incluir";
             this.btnIncluir.UseVisualStyleBackColor = true;
@@ -322,27 +322,29 @@
             // 
             // btnPesqInd
             // 
-            this.btnPesqInd.Location = new System.Drawing.Point(17, 292);
+            this.btnPesqInd.Location = new System.Drawing.Point(40, 316);
             this.btnPesqInd.Name = "btnPesqInd";
-            this.btnPesqInd.Size = new System.Drawing.Size(149, 47);
+            this.btnPesqInd.Size = new System.Drawing.Size(152, 50);
             this.btnPesqInd.TabIndex = 39;
             this.btnPesqInd.Text = "Pesquisa Individual";
             this.btnPesqInd.UseVisualStyleBackColor = true;
+            this.btnPesqInd.Click += new System.EventHandler(this.btnPesqInd_Click);
             // 
             // btnExcluir
             // 
-            this.btnExcluir.Location = new System.Drawing.Point(172, 239);
+            this.btnExcluir.Location = new System.Drawing.Point(195, 263);
             this.btnExcluir.Name = "btnExcluir";
-            this.btnExcluir.Size = new System.Drawing.Size(149, 47);
+            this.btnExcluir.Size = new System.Drawing.Size(152, 50);
             this.btnExcluir.TabIndex = 40;
             this.btnExcluir.Text = "Excluir";
             this.btnExcluir.UseVisualStyleBackColor = true;
+            this.btnExcluir.Click += new System.EventHandler(this.btnExcluir_Click);
             // 
             // btnPesqGeral
             // 
-            this.btnPesqGeral.Location = new System.Drawing.Point(172, 292);
+            this.btnPesqGeral.Location = new System.Drawing.Point(195, 316);
             this.btnPesqGeral.Name = "btnPesqGeral";
-            this.btnPesqGeral.Size = new System.Drawing.Size(149, 47);
+            this.btnPesqGeral.Size = new System.Drawing.Size(152, 50);
             this.btnPesqGeral.TabIndex = 41;
             this.btnPesqGeral.Text = "Pesquisa Geral";
             this.btnPesqGeral.UseVisualStyleBackColor = true;
@@ -350,7 +352,7 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(417, 46);
+            this.dataGridView1.Location = new System.Drawing.Point(413, 46);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(240, 381);
             this.dataGridView1.TabIndex = 42;
@@ -359,7 +361,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(678, 450);
+            this.ClientSize = new System.Drawing.Size(390, 443);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.btnPesqGeral);
             this.Controls.Add(this.btnExcluir);
