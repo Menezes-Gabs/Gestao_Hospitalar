@@ -61,9 +61,9 @@
             this.btnPesqInd = new System.Windows.Forms.Button();
             this.btnExcluir = new System.Windows.Forms.Button();
             this.btnPesqGeral = new System.Windows.Forms.Button();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvAgendamento = new System.Windows.Forms.DataGridView();
             this.menuStrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAgendamento)).BeginInit();
             this.SuspendLayout();
             // 
             // menuStrip1
@@ -73,7 +73,7 @@
             this.MenuTSM});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(390, 28);
+            this.menuStrip1.Size = new System.Drawing.Size(725, 28);
             this.menuStrip1.TabIndex = 20;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -312,7 +312,7 @@
             // 
             // btnIncluir
             // 
-            this.btnIncluir.Location = new System.Drawing.Point(40, 263);
+            this.btnIncluir.Location = new System.Drawing.Point(68, 264);
             this.btnIncluir.Name = "btnIncluir";
             this.btnIncluir.Size = new System.Drawing.Size(152, 50);
             this.btnIncluir.TabIndex = 38;
@@ -322,7 +322,7 @@
             // 
             // btnPesqInd
             // 
-            this.btnPesqInd.Location = new System.Drawing.Point(40, 316);
+            this.btnPesqInd.Location = new System.Drawing.Point(68, 317);
             this.btnPesqInd.Name = "btnPesqInd";
             this.btnPesqInd.Size = new System.Drawing.Size(152, 50);
             this.btnPesqInd.TabIndex = 39;
@@ -332,7 +332,7 @@
             // 
             // btnExcluir
             // 
-            this.btnExcluir.Location = new System.Drawing.Point(195, 263);
+            this.btnExcluir.Location = new System.Drawing.Point(223, 264);
             this.btnExcluir.Name = "btnExcluir";
             this.btnExcluir.Size = new System.Drawing.Size(152, 50);
             this.btnExcluir.TabIndex = 40;
@@ -342,27 +342,28 @@
             // 
             // btnPesqGeral
             // 
-            this.btnPesqGeral.Location = new System.Drawing.Point(195, 316);
+            this.btnPesqGeral.Location = new System.Drawing.Point(223, 317);
             this.btnPesqGeral.Name = "btnPesqGeral";
             this.btnPesqGeral.Size = new System.Drawing.Size(152, 50);
             this.btnPesqGeral.TabIndex = 41;
             this.btnPesqGeral.Text = "Pesquisa Geral";
             this.btnPesqGeral.UseVisualStyleBackColor = true;
+            this.btnPesqGeral.Click += new System.EventHandler(this.btnPesqGeral_Click);
             // 
-            // dataGridView1
+            // dgvAgendamento
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(413, 46);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(240, 381);
-            this.dataGridView1.TabIndex = 42;
+            this.dgvAgendamento.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAgendamento.Location = new System.Drawing.Point(462, 46);
+            this.dgvAgendamento.Name = "dgvAgendamento";
+            this.dgvAgendamento.Size = new System.Drawing.Size(240, 381);
+            this.dgvAgendamento.TabIndex = 42;
             // 
             // FrmAgendamento
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(390, 443);
-            this.Controls.Add(this.dataGridView1);
+            this.ClientSize = new System.Drawing.Size(725, 443);
+            this.Controls.Add(this.dgvAgendamento);
             this.Controls.Add(this.btnPesqGeral);
             this.Controls.Add(this.btnExcluir);
             this.Controls.Add(this.btnPesqInd);
@@ -388,7 +389,7 @@
             this.Text = "AGENDAMENTO MEDICO";
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAgendamento)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -429,6 +430,6 @@
         private System.Windows.Forms.Button btnPesqInd;
         private System.Windows.Forms.Button btnExcluir;
         private System.Windows.Forms.Button btnPesqGeral;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvAgendamento;
     }
 }

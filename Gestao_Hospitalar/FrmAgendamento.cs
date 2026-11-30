@@ -22,9 +22,8 @@ namespace Gestao_Hospitalar
         {
             InitializeComponent();
 
-            Width = 406;
+            Width = 460;
             Height = 482;
-
 
         }
         //EVENTOS DE CLICK MENU
@@ -104,10 +103,32 @@ namespace Gestao_Hospitalar
             Conexao.Cmd.Parameters.AddWithValue("@statusAgend", "Agendado");
         }
 
-        private void PreencherParametrosIDAg(int idAgend)
+        private void PreencherParametrosIDAg(int codAgend)
         {
             Conexao.Cmd.Parameters.Clear();
-            Conexao.Cmd.Parameters.Add("@idAgend", MySqlDbType.Int32).Value = idAgend;
+            Conexao.Cmd.Parameters.Add("@codAgend", MySqlDbType.Int32).Value = codAgend;
+        }
+
+        private void ChamarGridAgendamento()
+        {
+            try
+            {
+                CmdSql.Clear();
+                CmdSql.Append("SELECT * FROM Agendamento ");
+                CmdSql.Append("ORDER BY codAgend");
+
+                Conexao.Cmd.Parameters.Clear();
+                Conexao.StrSql = CmdSql.ToString();
+
+                DataSet DS = Conexao.RetornarDataSet();
+
+                dgvAgendamento.Visible = true;
+                dgvAgendamento.DataSource = DS.Tables[0];
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao carregar agendamentos: " + ex.Message);
+            }
         }
 
         private void txtCRM_Leave(object sender, EventArgs e)
@@ -184,7 +205,7 @@ namespace Gestao_Hospitalar
 
         private void btnExcluir_Click(object sender, EventArgs e)
         {
-            if(!int.TryParse(txtCodAgend.Text, out int idAgend) || idAgend <= 0)
+            if(!int.TryParse(txtCodAgend.Text, out int codAgend) || codAgend <= 0)
             {
                 MessageBox.Show("Digite um código de agendamento válido.");
                 return;
@@ -194,10 +215,10 @@ namespace Gestao_Hospitalar
             {
                 CmdSql.Clear();
                 CmdSql.Append("DELETE FROM Agendamento ");
-                CmdSql.Append("WHERE idAgent = @idAgend");
+                CmdSql.Append("WHERE idAgent = @codAgend");
 
 
-                PreencherParametrosIDAg(idAgend);
+                PreencherParametrosIDAg(codAgend);
                 Conexao.StrSql = CmdSql.ToString();
 
                 MessageBox.Show("Agendamento excluído com sucesso");
@@ -211,7 +232,7 @@ namespace Gestao_Hospitalar
 
         private void btnPesqInd_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(txtCodAgend.Text, out int idAgend) || idAgend <= 0)
+            if (!int.TryParse(txtCodAgend.Text, out int codAgend) || codAgend <= 0)
             {
                 MessageBox.Show("Digite um código de agendamento válido.");
                 return;
@@ -224,9 +245,9 @@ namespace Gestao_Hospitalar
                 CmdSql.Append("FROM Agendamento AS a ");
                 CmdSql.Append("INNER JOIN Paciente AS p ON p.idPaciente = a.idPaciente_Agend ");
                 CmdSql.Append("LEFT JOIN Medico AS m ON m.idMedico = a.idMedico_Agend ");
-                CmdSql.Append("WHERE a.idAgend = @idAgend");
+                CmdSql.Append("WHERE a.codAgend = @codAgend");
 
-                PreencherParametrosIDAg(idAgend);
+                PreencherParametrosIDAg(codAgend);
                 Conexao.StrSql = CmdSql.ToString();
 
                 DataSet DS = Conexao.RetornarDataSet();
@@ -253,6 +274,14 @@ namespace Gestao_Hospitalar
             {
                 MessageBox.Show("Erro ao Pesquisar o agendamento: " + ex.Message);
             }
+        }
+
+        private void btnPesqGeral_Click(object sender, EventArgs e)
+        {
+            ChamarGridAgendamento();
+
+            Width = 741;
+            Height = 482;
 
         }
     }
