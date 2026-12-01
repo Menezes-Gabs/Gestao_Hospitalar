@@ -95,28 +95,28 @@
             this.AgendamentoTSM.Name = "AgendamentoTSM";
             this.AgendamentoTSM.Size = new System.Drawing.Size(173, 24);
             this.AgendamentoTSM.Text = "Agendamento";
-            this.AgendamentoTSM.Click += new System.EventHandler(this.AgendamentoTSM_Click);
+            //this.AgendamentoTSM.Click += new System.EventHandler(this.AgendamentoTSM_Click);
             // 
             // MedicoTSM
             // 
             this.MedicoTSM.Name = "MedicoTSM";
             this.MedicoTSM.Size = new System.Drawing.Size(173, 24);
             this.MedicoTSM.Text = "Médico";
-            this.MedicoTSM.Click += new System.EventHandler(this.MedicoTSM_Click);
+            //this.MedicoTSM.Click += new System.EventHandler(this.MedicoTSM_Click);
             // 
             // PacienteTSM
             // 
             this.PacienteTSM.Name = "PacienteTSM";
             this.PacienteTSM.Size = new System.Drawing.Size(173, 24);
             this.PacienteTSM.Text = "Paciente";
-            this.PacienteTSM.Click += new System.EventHandler(this.PacienteTSM_Click);
+            //this.PacienteTSM.Click += new System.EventHandler(this.PacienteTSM_Click);
             // 
             // atendimentoTSM
             // 
             this.atendimentoTSM.Name = "atendimentoTSM";
             this.atendimentoTSM.Size = new System.Drawing.Size(173, 24);
             this.atendimentoTSM.Text = "Atendimento";
-            this.atendimentoTSM.Click += new System.EventHandler(this.atendimentoTSM_Click);
+            //this.atendimentoTSM.Click += new System.EventHandler(this.atendimentoTSM_Click);
             // 
             // listagensToolStripMenuItem
             // 
@@ -350,9 +350,13 @@
             // 
             this.dgvAgendamento.AllowUserToAddRows = false;
             this.dgvAgendamento.AllowUserToDeleteRows = false;
+            this.dgvAgendamento.AllowUserToOrderColumns = true;
+            this.dgvAgendamento.AllowUserToResizeColumns = false;
             this.dgvAgendamento.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAgendamento.Location = new System.Drawing.Point(462, 46);
+            this.dgvAgendamento.MultiSelect = false;
             this.dgvAgendamento.Name = "dgvAgendamento";
+            this.dgvAgendamento.ReadOnly = true;
             this.dgvAgendamento.Size = new System.Drawing.Size(240, 381);
             this.dgvAgendamento.TabIndex = 42;
             // 
