@@ -22,6 +22,8 @@ namespace Gestao_Hospitalar
         {
             InitializeComponent();
 
+            txtCPF.TextMaskFormat = MaskFormat.ExcludePromptAndLiterals;
+
             Width = 460;
             Height = 482;
 
@@ -103,12 +105,6 @@ namespace Gestao_Hospitalar
             Conexao.Cmd.Parameters.AddWithValue("@statusAgend", "Agendado");
         }
 
-        private void PreencherParametrosIDAg(int codAgend)
-        {
-            Conexao.Cmd.Parameters.Clear();
-            Conexao.Cmd.Parameters.Add("@codAgend", MySqlDbType.Int32).Value = codAgend;
-        }
-
         private void ChamarGridAgendamento()
         {
             try
@@ -174,6 +170,12 @@ namespace Gestao_Hospitalar
 
         private void btnIncluir_Click(object sender, EventArgs e)
         {
+            if (!int.TryParse(txtCodAgend.Text, out int codAgend) || codAgend <= 0)
+            {
+                MessageBox.Show("Digite um código de agendamento válido.");
+                return;
+            }
+
             if (!ValidarCamposAg())
                 return;
 
@@ -181,21 +183,25 @@ namespace Gestao_Hospitalar
             {
                 CmdSql.Clear();
                 CmdSql.Append("INSERT INTO Agendamento ");
-                CmdSql.Append("(DataAgend, idMedico_Agend, idPaciente_Agend, StatusAgend) ");
-                CmdSql.Append("SELECT @dataAgend, m.idMedico, p.idPaciente, @StatusAgend ");
+                CmdSql.Append("(codAgend, DataAgend, idMedico_Agend, idPaciente_Agend, StatusAgend) ");
+                CmdSql.Append("SELECT @codAgend, @dataAgend, m.idMedico, p.idPaciente, @StatusAgend ");
                 CmdSql.Append("FROM Medico AS m ");
                 CmdSql.Append("INNER JOIN Paciente AS p ON p.cpfPaciente = @cpfPaciente ");
                 CmdSql.Append("WHERE m.crmMedico = @crmMedico");
 
+
                 PreencherParametrosAg();
+                Conexao.Cmd.Parameters.Add("@codAgend", MySqlDbType.Int32).Value = codAgend;
                 Conexao.StrSql = CmdSql.ToString();
                 Conexao.ExecutarCmd();
-
-                long CodigoAg = Conexao.Cmd.LastInsertedId;
                 
 
-                MessageBox.Show("Agendamento " + CodigoAg + " incluido com sucesso.");
+                MessageBox.Show("Agendamento " + codAgend + " incluido com sucesso.");
                 LimparCamposAg();
+
+                if (dgvAgendamento.Visible)
+                    ChamarGridAgendamento();
+
             }
             catch (Exception ex)
             {
@@ -215,14 +221,20 @@ namespace Gestao_Hospitalar
             {
                 CmdSql.Clear();
                 CmdSql.Append("DELETE FROM Agendamento ");
-                CmdSql.Append("WHERE idAgent = @codAgend");
+                CmdSql.Append("WHERE codAgend = @codAgend");
 
-
-                PreencherParametrosIDAg(codAgend);
+                Conexao.Cmd.Parameters.Clear();
+                Conexao.Cmd.Parameters.Add("@codAgend", MySqlDbType.Int32).Value = codAgend;
                 Conexao.StrSql = CmdSql.ToString();
+                Conexao.ExecutarCmd();
 
                 MessageBox.Show("Agendamento excluído com sucesso");
                 LimparCamposAg();
+
+
+                if (dgvAgendamento.Visible)
+                    ChamarGridAgendamento();
+
             }
             catch (Exception ex)
             {
@@ -247,7 +259,8 @@ namespace Gestao_Hospitalar
                 CmdSql.Append("LEFT JOIN Medico AS m ON m.idMedico = a.idMedico_Agend ");
                 CmdSql.Append("WHERE a.codAgend = @codAgend");
 
-                PreencherParametrosIDAg(codAgend);
+                Conexao.Cmd.Parameters.Clear();
+                Conexao.Cmd.Parameters.Add("@codAgend", MySqlDbType.Int32).Value = codAgend;
                 Conexao.StrSql = CmdSql.ToString();
 
                 DataSet DS = Conexao.RetornarDataSet();

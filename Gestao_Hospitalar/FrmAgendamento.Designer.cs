@@ -48,7 +48,6 @@
             this.lblStatus = new System.Windows.Forms.Label();
             this.txtCodAgend = new System.Windows.Forms.TextBox();
             this.txtCRM = new System.Windows.Forms.TextBox();
-            this.txtCPF = new System.Windows.Forms.TextBox();
             this.txtStatus = new System.Windows.Forms.TextBox();
             this.lblHintEspec = new System.Windows.Forms.Label();
             this.lblHintNome = new System.Windows.Forms.Label();
@@ -62,6 +61,7 @@
             this.btnExcluir = new System.Windows.Forms.Button();
             this.btnPesqGeral = new System.Windows.Forms.Button();
             this.dgvAgendamento = new System.Windows.Forms.DataGridView();
+            this.txtCPF = new System.Windows.Forms.MaskedTextBox();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAgendamento)).BeginInit();
             this.SuspendLayout();
@@ -95,24 +95,28 @@
             this.AgendamentoTSM.Name = "AgendamentoTSM";
             this.AgendamentoTSM.Size = new System.Drawing.Size(173, 24);
             this.AgendamentoTSM.Text = "Agendamento";
+            this.AgendamentoTSM.Click += new System.EventHandler(this.AgendamentoTSM_Click);
             // 
             // MedicoTSM
             // 
             this.MedicoTSM.Name = "MedicoTSM";
             this.MedicoTSM.Size = new System.Drawing.Size(173, 24);
             this.MedicoTSM.Text = "Médico";
+            this.MedicoTSM.Click += new System.EventHandler(this.MedicoTSM_Click);
             // 
             // PacienteTSM
             // 
             this.PacienteTSM.Name = "PacienteTSM";
             this.PacienteTSM.Size = new System.Drawing.Size(173, 24);
             this.PacienteTSM.Text = "Paciente";
+            this.PacienteTSM.Click += new System.EventHandler(this.PacienteTSM_Click);
             // 
             // atendimentoTSM
             // 
             this.atendimentoTSM.Name = "atendimentoTSM";
             this.atendimentoTSM.Size = new System.Drawing.Size(173, 24);
             this.atendimentoTSM.Text = "Atendimento";
+            this.atendimentoTSM.Click += new System.EventHandler(this.atendimentoTSM_Click);
             // 
             // listagensToolStripMenuItem
             // 
@@ -227,14 +231,6 @@
             this.txtCRM.Size = new System.Drawing.Size(100, 20);
             this.txtCRM.TabIndex = 27;
             this.txtCRM.Leave += new System.EventHandler(this.txtCRM_Leave);
-            // 
-            // txtCPF
-            // 
-            this.txtCPF.Location = new System.Drawing.Point(109, 116);
-            this.txtCPF.MaxLength = 11;
-            this.txtCPF.Name = "txtCPF";
-            this.txtCPF.Size = new System.Drawing.Size(100, 20);
-            this.txtCPF.TabIndex = 28;
             // 
             // txtStatus
             // 
@@ -352,17 +348,28 @@
             // 
             // dgvAgendamento
             // 
+            this.dgvAgendamento.AllowUserToAddRows = false;
+            this.dgvAgendamento.AllowUserToDeleteRows = false;
             this.dgvAgendamento.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAgendamento.Location = new System.Drawing.Point(462, 46);
             this.dgvAgendamento.Name = "dgvAgendamento";
             this.dgvAgendamento.Size = new System.Drawing.Size(240, 381);
             this.dgvAgendamento.TabIndex = 42;
             // 
+            // txtCPF
+            // 
+            this.txtCPF.Location = new System.Drawing.Point(109, 114);
+            this.txtCPF.Mask = "000.000.000-00";
+            this.txtCPF.Name = "txtCPF";
+            this.txtCPF.Size = new System.Drawing.Size(100, 20);
+            this.txtCPF.TabIndex = 43;
+            // 
             // FrmAgendamento
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(725, 443);
+            this.Controls.Add(this.txtCPF);
             this.Controls.Add(this.dgvAgendamento);
             this.Controls.Add(this.btnPesqGeral);
             this.Controls.Add(this.btnExcluir);
@@ -376,7 +383,6 @@
             this.Controls.Add(this.lblHintNome);
             this.Controls.Add(this.lblHintEspec);
             this.Controls.Add(this.txtStatus);
-            this.Controls.Add(this.txtCPF);
             this.Controls.Add(this.txtCRM);
             this.Controls.Add(this.txtCodAgend);
             this.Controls.Add(this.lblStatus);
@@ -417,7 +423,6 @@
         private System.Windows.Forms.Label lblStatus;
         private System.Windows.Forms.TextBox txtCodAgend;
         private System.Windows.Forms.TextBox txtCRM;
-        private System.Windows.Forms.TextBox txtCPF;
         private System.Windows.Forms.TextBox txtStatus;
         private System.Windows.Forms.Label lblHintEspec;
         private System.Windows.Forms.Label lblHintNome;
@@ -431,5 +436,6 @@
         private System.Windows.Forms.Button btnExcluir;
         private System.Windows.Forms.Button btnPesqGeral;
         private System.Windows.Forms.DataGridView dgvAgendamento;
+        private System.Windows.Forms.MaskedTextBox txtCPF;
     }
 }
