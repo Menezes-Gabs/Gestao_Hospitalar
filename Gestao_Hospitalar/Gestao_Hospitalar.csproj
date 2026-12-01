@@ -123,6 +123,18 @@
     <Compile Include="FrmPaciente.Designer.cs">
       <DependentUpon>FrmPaciente.cs</DependentUpon>
     </Compile>
+    <Compile Include="ListFrmMedico.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ListFrmMedico.Designer.cs">
+      <DependentUpon>ListFrmMedico.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ListFrmPaciente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ListFrmPaciente.Designer.cs">
+      <DependentUpon>ListFrmPaciente.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="FrmAgendamento.resx">
@@ -133,6 +145,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmMenu.resx">
       <DependentUpon>FrmMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ListFrmMedico.resx">
+      <DependentUpon>ListFrmMedico.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ListFrmPaciente.resx">
+      <DependentUpon>ListFrmPaciente.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

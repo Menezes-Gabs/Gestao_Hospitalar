@@ -107,12 +107,14 @@
             this.médicoToolStripMenuItem1.Name = "médicoToolStripMenuItem1";
             this.médicoToolStripMenuItem1.Size = new System.Drawing.Size(332, 24);
             this.médicoToolStripMenuItem1.Text = "1- Médico";
+            this.médicoToolStripMenuItem1.Click += new System.EventHandler(this.ListagemMedicoTSM_Click);
             // 
             // pacienteToolStripMenuItem1
             // 
             this.pacienteToolStripMenuItem1.Name = "pacienteToolStripMenuItem1";
             this.pacienteToolStripMenuItem1.Size = new System.Drawing.Size(332, 24);
             this.pacienteToolStripMenuItem1.Text = "2- Paciente";
+            this.pacienteToolStripMenuItem1.Click += new System.EventHandler(this.ListagemPacienteTSM_Click);
             // 
             // agendamentoToolStripMenuItem
             // 

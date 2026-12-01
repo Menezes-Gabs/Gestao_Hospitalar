@@ -48,5 +48,17 @@ namespace Gestao_Hospitalar
             atendimento.Show();
             Hide();
         }
+        private void ListagemMedicoTSM_Click(object sender, EventArgs e)
+        {
+            ListFrmMedico ListMedico = new ListFrmMedico();
+            ListMedico.Show();
+            Hide();
+        }
+        private void ListagemPacienteTSM_Click(object sender, EventArgs e)
+        {
+            ListFrmPaciente ListPaciente = new ListFrmPaciente();
+            ListPaciente.Show();
+            Hide();
+        }
     }
 }
