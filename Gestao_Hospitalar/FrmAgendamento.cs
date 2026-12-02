@@ -27,40 +27,8 @@ namespace Gestao_Hospitalar
             Width = 460;
             Height = 482;
 
-        }
-        //EVENTOS DE CLICK MENU
-        //EVENTO FRM AGENDAMENTO  
-        private void AgendamentoTSM_Click(object sender, EventArgs e)
-        {
-            FrmAgendamento agendamento = new FrmAgendamento();
-            agendamento.Show();
-            Hide();
-        }
-
-        //EVENTO FRM MEDICO
-        private void MedicoTSM_Click(object sender, EventArgs e)
-        {
-            FrmMedico Medico = new FrmMedico();
-            Medico.Show();
-            Hide();
-        }
-
-        //EVENTO FRM PACIENTE
-        private void PacienteTSM_Click(object sender, EventArgs e)
-        {
-            FrmPaciente Paciente = new FrmPaciente();
-            Paciente.Show();
-            Hide();
-        }
-
-        //evento frm atendimento
-        private void atendimentoTSM_Click(object sender, EventArgs e)
-        {
-            frmAtendimento atendimento = new frmAtendimento();
-            atendimento.Show();
-            Hide();
-        }
-
+            ClsMenu.ConfigurarMenu(this, menuStrip1);
+        }        
         private void LimparCamposAg()
         {
             txtCodAgend.Clear();
@@ -120,6 +88,11 @@ namespace Gestao_Hospitalar
 
                 dgvAgendamento.Visible = true;
                 dgvAgendamento.DataSource = DS.Tables[0];
+
+                //esconde os id
+                dgvAgendamento.Columns["idAgend"].Visible = false;
+                dgvAgendamento.Columns["idMedico_Agend"].Visible = false;
+                dgvAgendamento.Columns["idPaciente_Agend"].Visible = false;
             }
             catch (Exception ex)
             {
