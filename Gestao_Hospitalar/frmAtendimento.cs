@@ -22,11 +22,21 @@ namespace Gestao_Hospitalar
             InitializeComponent();
 
             ClsMenu.ConfigurarMenu(this, menuStrip1);
+
+            // Atualiza os agendamentos sempre que a tela volta a ficar visível.
+            VisibleChanged += frmAtendimento_VisibleChanged;
         }
 
         // EVENTO LOAD DO FORMULARIO
         private void frmAtendimento_Load(object sender, EventArgs e)
-        {            
+        {
+            LimparCampos();
+        }
+
+        private void frmAtendimento_VisibleChanged(object sender, EventArgs e)
+        {
+            if (!Visible) return;
+
             LimparCampos();
             ChamarGrid();
         }
