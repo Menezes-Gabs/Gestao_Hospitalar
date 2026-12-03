@@ -166,7 +166,13 @@ namespace Gestao_Hospitalar
                 PreencherParametrosAg();
                 Conexao.Cmd.Parameters.Add("@codAgend", MySqlDbType.Int32).Value = codAgend;
                 Conexao.StrSql = CmdSql.ToString();
-                Conexao.ExecutarCmd();
+                int linhasAfetadas = Conexao.ExecutarCmd();
+
+                if (linhasAfetadas <= 0)
+                {
+                    MessageBox.Show("Agendamento não realizado. Verifique se o CRM e o CPF estão cadastrados.");
+                    return;
+                }
                 
 
                 MessageBox.Show("Agendamento " + codAgend + " incluido com sucesso.");
