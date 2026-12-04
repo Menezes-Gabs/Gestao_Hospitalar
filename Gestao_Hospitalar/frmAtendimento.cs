@@ -21,14 +21,17 @@ namespace Gestao_Hospitalar
         {
             InitializeComponent();
 
-            ClsMenu.ConfigurarMenu(this, menuStrip1);
+            ClsMenu.ConfigurarMenu(this, menuStrip1);            
         }
 
         // EVENTO LOAD DO FORMULARIO
         private void frmAtendimento_Load(object sender, EventArgs e)
-        {            
-            LimparCampos();
-            ChamarGrid();
+        {                        
+            if (Visible)
+            {
+                LimparCampos();
+                ChamarGrid();
+            }
         }
 
         private void LimparCampos()
