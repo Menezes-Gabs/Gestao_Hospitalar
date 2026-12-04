@@ -22,14 +22,16 @@ namespace Gestao_Hospitalar
         {
             InitializeComponent();
 
+            this.MainMenuStrip = menuStrip1;
+            ClsMenu.ConfigurarMenu(this, menuStrip1);
+
             txtCPF.TextMaskFormat = MaskFormat.ExcludePromptAndLiterals;
 
             Width = 460;
             Height = 482;
-
-            ClsMenu.ConfigurarMenu(this, menuStrip1);
-        }        
-        private void LimparCamposAg()
+        }
+        
+    private void LimparCamposAg()
         {
             txtCodAgend.Clear();
             txtCPF.Clear();
@@ -157,24 +159,32 @@ namespace Gestao_Hospitalar
                 CmdSql.Clear();
                 CmdSql.Append("INSERT INTO Agendamento ");
                 CmdSql.Append("(codAgend, DataAgend, idMedico_Agend, idPaciente_Agend, StatusAgend) ");
-                CmdSql.Append("SELECT @codAgend, @dataAgend, m.idMedico, p.idPaciente, @StatusAgend ");
+                CmdSql.Append("SELECT @codAgend, @dataAgend, m.idMedico, p.idPaciente, @statusAgend ");
                 CmdSql.Append("FROM Medico AS m ");
                 CmdSql.Append("INNER JOIN Paciente AS p ON p.cpfPaciente = @cpfPaciente ");
                 CmdSql.Append("WHERE m.crmMedico = @crmMedico");
 
-
                 PreencherParametrosAg();
+
                 Conexao.Cmd.Parameters.Add("@codAgend", MySqlDbType.Int32).Value = codAgend;
+
                 Conexao.StrSql = CmdSql.ToString();
-                Conexao.ExecutarCmd();
-                
+
+                // Verifica se o agendamento foi cadastrado
+                int LinhasAfetadas = Conexao.ExecutarCmd();
+
+                if (LinhasAfetadas <= 0)
+                {
+                    MessageBox.Show("Agendamento não realizado. Verifique o CPF e o CRM.");
+                    return;
+                }
 
                 MessageBox.Show("Agendamento " + codAgend + " incluido com sucesso.");
+
                 LimparCamposAg();
 
                 if (dgvAgendamento.Visible)
                     ChamarGridAgendamento();
-
             }
             catch (Exception ex)
             {
@@ -269,6 +279,6 @@ namespace Gestao_Hospitalar
             Width = 741;
             Height = 482;
 
-        }
+        }        
     }
 }

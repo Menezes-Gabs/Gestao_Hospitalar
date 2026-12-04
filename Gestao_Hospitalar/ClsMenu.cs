@@ -3,17 +3,14 @@ using System.Windows.Forms;
 
 namespace Gestao_Hospitalar
 {
-    //Mestre Carlos Video Aulas salvou este codigo
-
-    // Classe responsável por centralizar a navegação entre os formulários.
-    // Evita a repetição dos eventos de Click em cada formulário do sistema.
+    //Mestre Carlos Video Aulas salvou este codigo    
     public static class ClsMenu
     {
         // MÉTODO 1 - Configuração inicial do menu
         // Recebe o formulário atual e seu componente MenuStrip.
         public static void ConfigurarMenu(Form atual, MenuStrip menu)
         {
-            // Envia todos os itens do menu para serem configurados.
+            // Envia todos os itens do menu para serem configurados
             ConfigurarItens(atual, menu.Items);
         }
 
@@ -50,7 +47,7 @@ namespace Gestao_Hospitalar
             }
         }
 
-        // MÉTODO 3 - Controle de navegação
+        // MÉTODO 3 - SWITCH CASE
         // Identifica a opção selecionada pelo usuário e executa
         // a ação correspondente ao nome do componente
         private static void Navegar(Form atual, string opcao)
@@ -58,7 +55,6 @@ namespace Gestao_Hospitalar
             switch (opcao)
             {                
                 // FORMULÁRIOS PRINCIPAIS                
-
                 // Abre o formulário de agendamentos
                 case "AgendamentoTSM":
                     AbrirFormulario<FrmAgendamento>(atual);
@@ -81,34 +77,33 @@ namespace Gestao_Hospitalar
 
 
                 //listagens
-                // Listagem geral dos médicos cadastrados
+                // Listagem dos médicos cadastrados
                 case "ListMedico":
-                    ListagemPendente("Médicos");
+                    AbrirFormulario<ListMedico>(atual);
                     break;
 
-                // Listagem geral dos pacientes cadastrados
                 case "ListPaciente":
-                    ListagemPendente("Pacientes");
+                    AbrirFormulario<ListPaciente>(atual);
                     break;
 
-                // Listagem geral dos agendamentos realizados
+                // Listagem dos agendamentos realizados
                 case "ListAgendamento":
-                    ListagemPendente("Agendamentos");
+                    AbrirFormulario<ListAgend>(atual);
                     break;
 
                 // Listagem dos atendimentos por dia
                 case "ListAtendimento":
-                    ListagemPendente("Atendimentos por dia");
+                    AbrirFormulario<ListAtend>(atual);
                     break;
 
                 // Listagem dos médicos por especialidade
                 case "ListEspecMedica":
-                    ListagemPendente("Especialidade médica");
+                    AbrirFormulario<ListMedicoEspec>(atual);
                     break;
 
                 // Quantidade de atendimentos realizados por mês
                 case "ListAtendimentoMensal":
-                    ListagemPendente("Atendimentos por mês");
+                    AbrirFormulario<ListAtendMes>(atual);
                     break;
             }
         }
@@ -124,8 +119,7 @@ namespace Gestao_Hospitalar
             if (atual is T)
                 return;
 
-            // Percorre todos os formulários abertos na aplicação,
-            // incluindo aqueles que estão ocultos
+            // Percorre todos os formulários abertos na aplicação           
             foreach (Form formulario in Application.OpenForms)
             {
                 // Verifica se o formulário desejado já existe
@@ -164,21 +158,6 @@ namespace Gestao_Hospitalar
 
             // Oculta o formulário anterior
             atual.Hide();
-        }
-
-        // MÉTODO 5 - Aviso de funcionalidades pendentes
-        // Método temporário utilizado enquanto as consultas
-        // e os formulários de listagens são desenvolvidos
-        private static void ListagemPendente(string listagem)
-        {
-            // Informa ao usuário que a funcionalidade
-            // selecionada ainda está em desenvolvimento
-            MessageBox.Show(
-                "Listagem de " + listagem + " em desenvolvimento.",
-                "Listagens",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            );
         }
     }
 }

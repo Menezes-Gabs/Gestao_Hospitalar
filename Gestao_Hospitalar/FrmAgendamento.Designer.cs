@@ -35,12 +35,12 @@
             this.PacienteTSM = new System.Windows.Forms.ToolStripMenuItem();
             this.atendimentoTSM = new System.Windows.Forms.ToolStripMenuItem();
             this.listagensToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.médicoToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.pacienteToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.agendamentoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.atendimentiPorDiaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.listagemPorEspecialidadeMédicaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.quantidadeAtendimentoPorMêsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.ListMedico = new System.Windows.Forms.ToolStripMenuItem();
+            this.ListPaciente = new System.Windows.Forms.ToolStripMenuItem();
+            this.ListAgendamento = new System.Windows.Forms.ToolStripMenuItem();
+            this.ListAtendimento = new System.Windows.Forms.ToolStripMenuItem();
+            this.ListEspecMedica = new System.Windows.Forms.ToolStripMenuItem();
+            this.ListAtendimentoMensal = new System.Windows.Forms.ToolStripMenuItem();
             this.lblCod = new System.Windows.Forms.Label();
             this.lblCRM = new System.Windows.Forms.Label();
             this.lblCPF = new System.Windows.Forms.Label();
@@ -93,79 +93,75 @@
             // AgendamentoTSM
             // 
             this.AgendamentoTSM.Name = "AgendamentoTSM";
-            this.AgendamentoTSM.Size = new System.Drawing.Size(173, 24);
+            this.AgendamentoTSM.Size = new System.Drawing.Size(180, 24);
             this.AgendamentoTSM.Text = "Agendamento";
-            //this.AgendamentoTSM.Click += new System.EventHandler(this.AgendamentoTSM_Click);
             // 
             // MedicoTSM
             // 
             this.MedicoTSM.Name = "MedicoTSM";
-            this.MedicoTSM.Size = new System.Drawing.Size(173, 24);
+            this.MedicoTSM.Size = new System.Drawing.Size(180, 24);
             this.MedicoTSM.Text = "Médico";
-            //this.MedicoTSM.Click += new System.EventHandler(this.MedicoTSM_Click);
             // 
             // PacienteTSM
             // 
             this.PacienteTSM.Name = "PacienteTSM";
-            this.PacienteTSM.Size = new System.Drawing.Size(173, 24);
+            this.PacienteTSM.Size = new System.Drawing.Size(180, 24);
             this.PacienteTSM.Text = "Paciente";
-            //this.PacienteTSM.Click += new System.EventHandler(this.PacienteTSM_Click);
             // 
             // atendimentoTSM
             // 
             this.atendimentoTSM.Name = "atendimentoTSM";
-            this.atendimentoTSM.Size = new System.Drawing.Size(173, 24);
+            this.atendimentoTSM.Size = new System.Drawing.Size(180, 24);
             this.atendimentoTSM.Text = "Atendimento";
-            //this.atendimentoTSM.Click += new System.EventHandler(this.atendimentoTSM_Click);
             // 
             // listagensToolStripMenuItem
             // 
             this.listagensToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.médicoToolStripMenuItem1,
-            this.pacienteToolStripMenuItem1,
-            this.agendamentoToolStripMenuItem,
-            this.atendimentiPorDiaToolStripMenuItem,
-            this.listagemPorEspecialidadeMédicaToolStripMenuItem,
-            this.quantidadeAtendimentoPorMêsToolStripMenuItem});
+            this.ListMedico,
+            this.ListPaciente,
+            this.ListAgendamento,
+            this.ListAtendimento,
+            this.ListEspecMedica,
+            this.ListAtendimentoMensal});
             this.listagensToolStripMenuItem.Name = "listagensToolStripMenuItem";
-            this.listagensToolStripMenuItem.Size = new System.Drawing.Size(173, 24);
+            this.listagensToolStripMenuItem.Size = new System.Drawing.Size(180, 24);
             this.listagensToolStripMenuItem.Text = "Listagens";
             // 
-            // médicoToolStripMenuItem1
+            // ListMedico
             // 
-            this.médicoToolStripMenuItem1.Name = "médicoToolStripMenuItem1";
-            this.médicoToolStripMenuItem1.Size = new System.Drawing.Size(332, 24);
-            this.médicoToolStripMenuItem1.Text = "1- Médico";
+            this.ListMedico.Name = "ListMedico";
+            this.ListMedico.Size = new System.Drawing.Size(332, 24);
+            this.ListMedico.Text = "1- Médico";
             // 
-            // pacienteToolStripMenuItem1
+            // ListPaciente
             // 
-            this.pacienteToolStripMenuItem1.Name = "pacienteToolStripMenuItem1";
-            this.pacienteToolStripMenuItem1.Size = new System.Drawing.Size(332, 24);
-            this.pacienteToolStripMenuItem1.Text = "2- Paciente";
+            this.ListPaciente.Name = "ListPaciente";
+            this.ListPaciente.Size = new System.Drawing.Size(332, 24);
+            this.ListPaciente.Text = "2- Paciente";
             // 
-            // agendamentoToolStripMenuItem
+            // ListAgendamento
             // 
-            this.agendamentoToolStripMenuItem.Name = "agendamentoToolStripMenuItem";
-            this.agendamentoToolStripMenuItem.Size = new System.Drawing.Size(332, 24);
-            this.agendamentoToolStripMenuItem.Text = "3- Agendamento";
+            this.ListAgendamento.Name = "ListAgendamento";
+            this.ListAgendamento.Size = new System.Drawing.Size(332, 24);
+            this.ListAgendamento.Text = "3- Agendamento";
             // 
-            // atendimentiPorDiaToolStripMenuItem
+            // ListAtendimento
             // 
-            this.atendimentiPorDiaToolStripMenuItem.Name = "atendimentiPorDiaToolStripMenuItem";
-            this.atendimentiPorDiaToolStripMenuItem.Size = new System.Drawing.Size(332, 24);
-            this.atendimentiPorDiaToolStripMenuItem.Text = "4- Atendimento por dia";
+            this.ListAtendimento.Name = "ListAtendimento";
+            this.ListAtendimento.Size = new System.Drawing.Size(332, 24);
+            this.ListAtendimento.Text = "4- Atendimento por dia";
             // 
-            // listagemPorEspecialidadeMédicaToolStripMenuItem
+            // ListEspecMedica
             // 
-            this.listagemPorEspecialidadeMédicaToolStripMenuItem.Name = "listagemPorEspecialidadeMédicaToolStripMenuItem";
-            this.listagemPorEspecialidadeMédicaToolStripMenuItem.Size = new System.Drawing.Size(332, 24);
-            this.listagemPorEspecialidadeMédicaToolStripMenuItem.Text = "5- Listagem por especialidade médica";
+            this.ListEspecMedica.Name = "ListEspecMedica";
+            this.ListEspecMedica.Size = new System.Drawing.Size(332, 24);
+            this.ListEspecMedica.Text = "5- Listagem por especialidade médica";
             // 
-            // quantidadeAtendimentoPorMêsToolStripMenuItem
+            // ListAtendimentoMensal
             // 
-            this.quantidadeAtendimentoPorMêsToolStripMenuItem.Name = "quantidadeAtendimentoPorMêsToolStripMenuItem";
-            this.quantidadeAtendimentoPorMêsToolStripMenuItem.Size = new System.Drawing.Size(332, 24);
-            this.quantidadeAtendimentoPorMêsToolStripMenuItem.Text = "6- Quantidade Atendimento por mês";
+            this.ListAtendimentoMensal.Name = "ListAtendimentoMensal";
+            this.ListAtendimentoMensal.Size = new System.Drawing.Size(332, 24);
+            this.ListAtendimentoMensal.Text = "6- Quantidade Atendimento por mês";
             // 
             // lblCod
             // 
@@ -414,12 +410,12 @@
         private System.Windows.Forms.ToolStripMenuItem PacienteTSM;
         private System.Windows.Forms.ToolStripMenuItem atendimentoTSM;
         private System.Windows.Forms.ToolStripMenuItem listagensToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem médicoToolStripMenuItem1;
-        private System.Windows.Forms.ToolStripMenuItem pacienteToolStripMenuItem1;
-        private System.Windows.Forms.ToolStripMenuItem agendamentoToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem atendimentiPorDiaToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem listagemPorEspecialidadeMédicaToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem quantidadeAtendimentoPorMêsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem ListMedico;
+        private System.Windows.Forms.ToolStripMenuItem ListPaciente;
+        private System.Windows.Forms.ToolStripMenuItem ListAgendamento;
+        private System.Windows.Forms.ToolStripMenuItem ListAtendimento;
+        private System.Windows.Forms.ToolStripMenuItem ListEspecMedica;
+        private System.Windows.Forms.ToolStripMenuItem ListAtendimentoMensal;
         private System.Windows.Forms.Label lblCod;
         private System.Windows.Forms.Label lblCRM;
         private System.Windows.Forms.Label lblCPF;
